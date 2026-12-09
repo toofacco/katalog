@@ -59,6 +59,51 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .emp{margin:16px;background:#fff;border-radius:20px;padding:30px 18px;text-align:center;color:var(--mut);border:1px solid var(--line)}
 .ok{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;color:#fff;background:linear-gradient(155deg,#3B77D8,var(--b) 45%,var(--bd));position:relative;overflow:hidden}.ok>*{position:relative}.ck{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800}.ok h1{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.08;margin-top:22px}.ok p{font-size:15px;line-height:1.55;opacity:.92;margin-top:12px}.ok .hrs{margin-top:18px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.5}.ok .btn{margin-top:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* v2: потолок в шапке, лампы, печать */
+.hero .cg,.ok .cg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:46px 46px;background-position:-1px -1px}
+.hero.nt{background:linear-gradient(155deg,#25539F 0%,var(--bd) 45%,#0E2858 100%)}
+.lamp{position:absolute;top:0;width:22%;height:6px;border-radius:0 0 4px 4px;background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}
+.lamp:after{content:'';position:absolute;left:-30%;right:-30%;top:6px;height:150px;background:linear-gradient(rgba(255,255,255,.2),transparent);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);pointer-events:none}
+.hero .htop{margin-top:10px}
+.anim .lamp{animation:lon .5s steps(1,end) both}.anim .lamp:after{animation:bon .7s ease-out both;animation-delay:inherit}
+@keyframes lon{0%{background:rgba(255,255,255,.25);box-shadow:none}30%{background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}45%{background:rgba(255,255,255,.35);box-shadow:none}100%{background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}}
+@keyframes bon{from{opacity:0}to{opacity:1}}
+.say{position:relative;min-height:48px}.say .tx i{font-style:normal}
+.dts{display:none}.anim .dts{display:flex;gap:5px;position:absolute;left:14px;top:19px;animation:hide 0s 1.7s forwards}
+.dts i{width:7px;height:7px;border-radius:50%;background:var(--b);animation:jmp 1s infinite}.dts i:nth-child(2){animation-delay:.15s}.dts i:nth-child(3){animation-delay:.3s}
+@keyframes jmp{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes hide{to{visibility:hidden;opacity:0}}
+.anim .say .tx i{opacity:0;animation:wd .25s ease-out forwards}
+@keyframes wd{from{opacity:0}to{opacity:1}}
+.stp{position:relative;display:flex;gap:8px;margin-top:14px}.stp span{flex:1;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 9px;font-size:12px;font-weight:600;line-height:1.2}
+.stp b{width:20px;height:20px;flex:none;border-radius:50%;background:#fff;color:var(--b);display:flex;align-items:center;justify-content:center;font-size:11px}
+.anim .stp span{opacity:0;animation:up .45s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* спасибо: потолок собирается */
+.ok .ceil{position:relative;width:216px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border:3px solid #fff;border-radius:6px;background:rgba(255,255,255,.12);margin:0 auto}
+.ok .ceil i{height:38px;background:#fff;border-radius:2px;animation:fall .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes fall{from{opacity:0;transform:translateY(-90px) rotate(-12deg)}to{opacity:1;transform:none}}
+.ok .lmp{position:absolute;left:50%;top:50%;width:64px;height:8px;margin:-4px 0 0 -32px;border-radius:4px;background:#FFE9A8;box-shadow:0 0 24px 10px rgba(255,233,168,.8);opacity:0;animation:bon .4s 1.45s forwards}
+.ok .ceil .ck{position:absolute;right:-22px;bottom:-22px;width:56px;height:56px;font-size:28px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:pop .45s 1.75s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.ok h1{text-align:center;margin-top:34px;animation:up .5s 1.9s both}.ok>p{text-align:center;animation:up .5s 2.05s both}.ok p b{color:#fff}
+.tl{margin-top:20px;background:#fff;color:var(--tx);border-radius:18px;padding:6px 16px;animation:up .5s 2.2s both}
+.tl div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 0;font-size:14px;font-weight:600;border-top:1px solid var(--line);color:var(--mut)}.tl div:first-child{border-top:0}
+.tl span{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tl .dn{color:var(--tx)}.tl .dn span{background:var(--b);border-color:var(--b);color:#fff}
+.tl .nw{color:var(--b)}.tl .nw span{border-color:var(--b);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tl small{flex-basis:100%;padding-left:34px;font-size:12px;font-weight:500;color:var(--mut);margin-top:-4px}
+.ok .hrs{animation:up .5s 2.35s both}.ok .btn{animation:up .5s 2.5s both}
+@media (prefers-reduced-motion:reduce){.anim *,.ok *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ночное окошко при звонке */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,30,70,0);display:flex;align-items:flex-end;justify-content:center;transition:background .25s}.ov.on{background:rgba(10,30,70,.55)}
+.sht{position:relative;width:100%;max-width:540px;background:#fff;border-radius:26px 26px 0 0;padding:26px 22px 28px;text-align:center;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}.ov.on .sht{transform:none}
+.sht .x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--sky);color:var(--b);font-size:22px;line-height:1}
+.moon{width:70px;height:70px;margin:0 auto;border-radius:50%;background:linear-gradient(155deg,#25539F,#0E2858);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 0 8px var(--sky);animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.sht h3{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-top:18px;color:var(--tx)}.sht p{font-size:14.5px;line-height:1.55;color:var(--mut);margin-top:10px}
+.sht .btn{margin-top:18px;width:100%}.sht .btn+.btn{margin-top:10px}.sht .btn.g2{background:var(--sky);color:var(--b);box-shadow:none}.sht .sm{font-size:12px;color:var(--mut);margin-top:14px}
 </style></head><body><div id="app"></div>
 <script>window.__BASE='https://potolokprokz.kz';window.__LOGO="data:image/png;base64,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";
 {const HERO='/assets/media/project/14/2026/03/30/2026-03-30-mbolan-40.jpeg.webp';
@@ -155,23 +200,30 @@ function now5(){const d=new Date(Date.now()+5*3600e3); return {h:d.getUTCHours()
 function greet(){const {h}=now5(); return h>=5&&h<12?'Доброе утро':h<18&&h>=12?'Добрый день':h>=18&&h<23?'Добрый вечер':'Доброй ночи';}
 function status(){const {h,wd}=now5(); const work=wd>=1&&wd<=5; if(work&&h>=9&&h<18) return [1,'Работаем до 18:00'];
  let next = (work&&h<9)?'сегодня в 9:00':(wd===5||wd===6||wd===0)?'в понедельник в 9:00':'завтра в 9:00'; return [0,'Откроемся '+next];}
-const selOf=(p)=>S.sel[p.id]||(S.sel[p.id]={o:{},a:'',q:''});
+const selOf=(p)=>S.sel[p.id]||(S.sel[p.id]={o:{},a:'',q:'',r:-1,ro:''});
+const roomOf=(o)=>o.r==null||o.r<0?'':o.r===ROOMS.length-1?(o.ro||'').trim():ROOMS[o.r];
 function desc(p,o){const parts=[];
  if(p.k==='c'){(p.opt||[]).forEach((op,i)=>parts.push((op[0]==='Цвет'?'':op[0].toLowerCase()+' ')+op[1][o.o[i]||0]));}
  else{ if(p.var) parts.push(p.var[o.o.v||0]); if(p.col) parts.push('корпус '+['белый','чёрный'][o.o.c||0]);}
- const q=p.k==='c'?(o.a?'~'+o.a+' м²':''):(o.q?o.q+' шт':'');
- return parts.concat(q?[q]:[]).join(', ');}
-function msg(){const r=S.room==null?'':S.room===ROOMS.length-1?S.own.trim():ROOMS[S.room];
+ const q=p.k==='c'?(o.a?'~'+o.a+' м²':''):(o.q?o.q+' шт':''); const r=p.k==='c'?roomOf(o):'';
+ return parts.concat(q?[q]:[],r?['помещение: '+r.toLowerCase()]:[]).join(', ');}
+function msg(){
  const L=S.cart.map((x,i)=>{const p=ALL[x.id]; const dd=desc(p,x); return (i+1)+') '+(p.k==='l'?'Свет: ':'')+p.n+(dd?', '+dd:'');});
- return ['Здравствуйте! 📒 Заявка из каталога POTOLOK PRO',...L,r?'Помещение: '+r.toLowerCase():'','Подскажите, пожалуйста, стоимость.'].filter(Boolean).join('\n');}
+ return ['Здравствуйте! 📒 Заявка из каталога POTOLOK PRO',...L,'Подскажите, пожалуйста, стоимость.'].filter(Boolean).join('\n');}
 const cartBtn=()=>`<a class="ib" href="#cart" aria-label="Заявка">${ic('cart')}${S.cart.length?`<i>${S.cart.length}</i>`:''}</a>`;
 const hdr=(t,back)=>`<div class="hd">${STR}<a class="ib" href="#${back||''}" aria-label="Назад">${ic('back')}</a><div class="ttl">${t}</div><a class="ib" href="#" aria-label="На главную">${ic('home')}</a>${cartBtn()}</div>`;
 const cbar=()=>S.cart.length?`<a class="cbar" href="#cart"><span class="cn">${S.cart.length}</span><span>В заявке ${S.cart.length} ${S.cart.length===1?'позиция':S.cart.length<5?'позиции':'позиций'}</span><b>Оформить →</b></a>`:'';
 const nLight=LG.reduce((a,g)=>a+g.items.length,0);
-function home(){const [op,st]=status();
- return `<div class="pg"><div class="hero">${STR}<div class="htop">${logo()}<span class="st ${op?'':'cl'}"><i></i>${st}</span></div>
+let seen=false; try{seen=!!sessionStorage.getItem('pp_seen');}catch(e){}
+function home(){const [op,st]=status(); const anim=!seen; seen=true; try{sessionStorage.setItem('pp_seen','1');}catch(e){}
+ const T=op?'Добро пожаловать в <b>POTOLOK PRO</b>! Я — ваш виртуальный помощник и проведу вас по каталогу: грильято, рейка, кассеты и свет. Выберите, что по душе, — менеджер уже на связи и быстро рассчитает стоимость под ваш объект.'
+  :'В офисе уже выключили свет, а здесь он горит всегда 💡 Я — ваш виртуальный помощник, и пока менеджеры не на связи, я с вами. Подберите потолок и светильники — я бережно передам ваш выбор, а в первый рабочий день менеджер вернётся к вам с расчётом.';
+ let n=0; const words=T.replace(/<b>(.*?)<\/b>/,(m,x)=>x.replace(/ /g,'\u00a0')).split(' ').map(w=>`<i style="animation-delay:${(1.75+(n++)*0.045).toFixed(2)}s">${w.includes('POTOLOK')?'<b>'+w+'</b>':w}</i>`).join(' ');
+ const sd=(1.9+n*0.045).toFixed(2);
+ return `<div class="pg"><div class="hero ${op?'':'nt'} ${anim?'anim':''}"><div class="cg"></div>${[0,1,2].map(i=>`<span class="lamp" style="left:${(8.5+i*30.5).toFixed(1)}%;animation-delay:${(0.3+i*0.35).toFixed(2)}s"></span>`).join('')}<div class="htop">${logo()}<span class="st ${op?'':'cl'}"><i></i>${st}</span></div>
  <div class="hi">${greet()}!</div>
- <div class="bot"><span class="av">${logo('bl')}</span><div class="say">Спасибо, что выбрали <b>POTOLOK PRO</b>. Я ваш виртуальный помощник: покажу потолки и освещение, а выбранное передам менеджеру — он рассчитает стоимость под ваш объект.</div></div>
+ <div class="bot"><span class="av">${logo('bl')}</span><div class="say"><span class="dts"><i></i><i></i><i></i></span><span class="tx">${words}</span></div></div>
+ <div class="stp">${['Выберите','Отправьте','Получите расчёт'].map((x,i)=>`<span style="animation-delay:${(+sd+i*0.18).toFixed(2)}s"><b>${i+1}</b>${x}</span>`).join('')}</div>
  <div class="qa"><a class="qb w" target="_blank" rel="noopener" href="${wa('Здравствуйте! Пишу из каталога POTOLOK PRO.')}"><span>${ic('wa')}</span>WhatsApp</a><a class="qb" href="tel:${TEL}"><span>${ic('tel')}</span>Позвонить</a><a class="qb" target="_blank" rel="noopener" href="${IG}"><span>${ic('ig')}</span>Instagram</a><a class="qb" target="_blank" rel="noopener" href="${WEB}"><span>${ic('web')}</span>Сайт</a></div></div>
  <div class="sec"><div class="sh"><h2>Каталог</h2></div><div class="big">
   <a class="bc" href="#ceil" style="background-image:url(${U(HERO)})"><em>→</em><b>Подвесные потолки</b><span>${CEIL.length} видов</span></a>
@@ -205,32 +257,46 @@ function item(id){const p=ALL[id]; if(!p) return home(); const o=selOf(p); const
  ${p.sp&&p.sp.length?`<div class="box"><div class="h">Характеристики</div><div class="spec">${p.sp.map(s=>`<span>${s[0]}</span><b>${s[1]}</b>`).join('')}</div></div>`:''}
  ${opts}
  <div class="box"><div class="h">${p.k==='c'?'Примерная площадь':'Количество'}</div><label class="inp"><input inputmode="decimal" data-in="${p.k==='c'?'a':'q'}" value="${esc(p.k==='c'?o.a:o.q)}" placeholder="${p.k==='c'?'например, 120':'например, 20'}"><span>${p.k==='c'?'м²':'шт'}</span></label></div>
+ ${p.k==='c'?`<div class="box"><div class="h">Для какого помещения?</div><div class="chips">${ROOMS.map((x,i)=>`<button class="chip ${o.r===i?'on':''}" data-rr="${i}">${x}</button>`).join('')}</div>${o.r===ROOMS.length-1?`<label class="inp" style="margin-top:10px"><input data-ro value="${esc(o.ro||'')}" placeholder="например: спортзал, 2 этаж" maxlength="60"></label>`:''}</div>`:''}
  ${p.for?`<div class="box"><div class="h">Рекомендуем для</div><div class="tags">${p.for.map(t=>`<span class="tg">${t}</span>`).join('')}</div></div>`:''}
  <a class="more" target="_blank" rel="noopener" href="${SITE}${p.k==='c'?p.u:LG.find(g=>g.id===p.g).u+'/'+p.u}">Подробнее на сайте ↗</a>
  <div class="bar"><button class="btn" data-add="${id}">${inC(id)?'✓ Обновить в заявке':'+ Добавить в заявку'}</button>${S.cart.length?`<a class="btn g" href="#cart">${ic('cart')} ${S.cart.length}</a>`:''}</div>${S.flash?`<div class="toast">${S.flash}</div>`:''}</div>`;}
-function cart(){const r=S.room;
+function cart(){
  return `<div class="pg">${hdr('Ваша заявка')}<div class="lead">Проверьте выбор — всё уйдёт менеджеру одним сообщением в WhatsApp.</div>
  ${S.cart.length?S.cart.map((x,i)=>{const p=ALL[x.id];return `<div class="ci"><span class="cim ${p.k==='l'?'lt':''}" style="background-image:url(${U(p.k==='c'?p.img[0]:p.img)})"></span><div class="cx"><b>${p.n}</b><span>${esc(desc(p,x))||'без уточнений'}</span><a href="#${p.k==='c'?'p':'l'}-${p.id}">изменить</a></div><button class="rm" data-rm="${i}" aria-label="Убрать">×</button></div>`;}).join('')+`<a class="add" href="#ceil">+ Добавить ещё</a>
- <div class="box"><div class="h">Ваше помещение</div><div class="chips">${ROOMS.map((x,i)=>`<button class="chip ${r===i?'on':''}" data-room="${i}">${x}</button>`).join('')}</div>${r===ROOMS.length-1?`<label class="inp" style="margin-top:10px"><input data-own value="${esc(S.own)}" placeholder="например: стоматология, спортзал"></label>`:''}</div>
  <div class="box"><div class="h">Сообщение менеджеру</div><div class="bub" id="bub">${esc(msg())}</div></div>
  <div class="bar"><a class="btn wa" id="send" target="_blank" rel="noopener" href="${wa(msg())}">${ic('wa')}Отправить в WhatsApp</a></div>`:`<div class="emp">Заявка пока пустая.<br>Откройте каталог и добавьте потолок или светильник.</div><div class="bar"><a class="btn" href="#ceil">Открыть каталог</a></div>`}</div>`;}
-function thanks(){const [op]=status();return `<div class="pg"><div class="ok">${STR}<div class="ck">✓</div><h1>Спасибо!<br>Заявка у нас</h1><p>Менеджер POTOLOK PRO внимательно посмотрит ваш выбор, рассчитает стоимость под ваш объект и напишет вам в WhatsApp.</p>
- <div class="hrs">Мы на связи <b>пн–пт, 9:00–18:00</b>.${op?' Сейчас рабочее время — скоро ответим.':' Сейчас нерабочее время — ответим в первый рабочий день.'}</div><a class="btn w" href="#">На главную</a></div></div>`;}
+function thanks(){const [op]=status();
+ const tiles=Array.from({length:12},(_,i)=>`<i style="animation-delay:${(0.15+((i*5)%12)*0.09).toFixed(2)}s"></i>`).join('');
+ return `<div class="pg"><div class="ok"><div class="cg"></div><div class="ceil">${tiles}<span class="lmp"></span><span class="ck">✓</span></div>
+ <h1>Потолок собран!<br>Заявка у нас</h1><p>Спасибо, что выбрали <b>POTOLOK PRO</b>. Менеджер посмотрит ваш выбор и вернётся с расчётом стоимости под ваш объект.</p>
+ <div class="tl"><div class="dn"><span>✓</span>Сообщение готово в WhatsApp<small>если ещё не нажали «Отправить» — нажмите</small></div><div class="nw"><span></span>Менеджер рассчитает стоимость</div><div><span></span>Ответ придёт в WhatsApp</div></div>
+ <div class="hrs">${op?'Сейчас рабочее время — ответим в ближайшее время.':'Сейчас нерабочее время — ответим в первый рабочий день, с 9:00.'}<br>График: <b>пн–пт, 9:00–18:00</b></div><a class="btn w" href="#">На главную</a></div></div>`;}
 function route(keep){const h=location.hash.slice(1); const a=document.getElementById('app');
  a.innerHTML=h==='ceil'?ceil():h==='light'?light():h.startsWith('g-')?group(h.slice(2)):h.startsWith('p-')||h.startsWith('l-')?item(h.slice(2)):h==='cart'?cart():h==='thanks'?thanks():home();
  if(!keep) window.scrollTo(0,0);
  const g=document.getElementById('gal'); if(g) g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth); document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i));},{passive:true});}
-document.addEventListener('click',(e)=>{const h=location.hash.slice(1);
+const late=()=>{const {h}=now5(); return h>=21||h<8;};
+function sheet(){closeSheet(); const d=document.createElement('div'); d.className='ov'; d.id='ov';
+ d.innerHTML=`<div class="sht" role="dialog" aria-label="Менеджеры отдыхают"><button class="x" data-x aria-label="Закрыть">×</button><div class="moon">🌙</div>
+ <h3>Тсс… менеджеры уже отдыхают</h3><p>Извините, сейчас поздновато для звонка — наша команда набирается сил к новому дню. Напишите нам в WhatsApp или соберите заявку в каталоге, и мы обязательно вам ответим — ${status()[1].replace('Откроемся ','').replace(' в 9:00',' с 9:00')}.</p>
+ <a class="btn wa" data-x target="_blank" rel="noopener" href="${wa('Здравствуйте! Пишу из каталога POTOLOK PRO.')}">${ic('wa')}Написать в WhatsApp</a><a class="btn g2" data-x href="#ceil">Собрать заявку в каталоге</a><div class="sm">Звонки принимаем с 9:00 до 18:00, пн–пт</div></div>`;
+ document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('on'));}
+function closeSheet(){const d=document.getElementById('ov'); if(d) d.remove();}
+document.addEventListener('click',(e)=>{
+ const tl=e.target.closest('a[href^="tel:"]'); if(tl&&late()){e.preventDefault(); sheet(); return;}
+ const ov=document.getElementById('ov'); if(ov&&ov.contains(e.target)){if(e.target===ov||e.target.closest('[data-x]')) closeSheet(); return;}
+ const h=location.hash.slice(1);
  const o=e.target.closest('[data-o]'); if(o){const p=ALL[h.slice(2)]; if(!p) return; const [k,v]=o.dataset.o.split(':'); selOf(p).o[k]=+v; route(1); return;}
- const ad=e.target.closest('[data-add]'); if(ad){const p=ALL[ad.dataset.add]; const s=selOf(p); const rec={id:p.id,o:{...s.o},a:s.a,q:s.q}; const i=S.cart.findIndex(x=>x.id===p.id); if(i>=0) S.cart[i]=rec; else S.cart.push(rec); save(); S.flash='✓ «'+p.n+'» в заявке'; route(1); setTimeout(()=>{S.flash=''; if(location.hash.slice(1)===h) route(1);},1700); return;}
+ const ad=e.target.closest('[data-add]'); if(ad){const p=ALL[ad.dataset.add]; const s=selOf(p); const rec={id:p.id,o:{...s.o},a:s.a,q:s.q,r:s.r==null?-1:s.r,ro:s.ro||''}; const i=S.cart.findIndex(x=>x.id===p.id); if(i>=0) S.cart[i]=rec; else S.cart.push(rec); save(); S.flash='✓ «'+p.n+'» в заявке'; route(1); setTimeout(()=>{S.flash=''; if(location.hash.slice(1)===h) route(1);},1700); return;}
  const rm=e.target.closest('[data-rm]'); if(rm){S.cart.splice(+rm.dataset.rm,1); save(); route(1); return;}
- const ro=e.target.closest('[data-room]'); if(ro){S.room=+ro.dataset.room; save(); route(1); return;}
- if(e.target.closest('#send')){setTimeout(()=>{location.hash='thanks';},800);} });
+ const rr=e.target.closest('[data-rr]'); if(rr){const p=ALL[h.slice(2)]; if(!p) return; const s=selOf(p); const v=+rr.dataset.rr; s.r=s.r===v?-1:v; route(1); if(s.r===ROOMS.length-1){const f=document.querySelector('[data-ro]'); if(f) f.focus();} return;}
+ if(e.target.closest('#send')){setTimeout(()=>{location.hash='thanks';},150);} });
 document.addEventListener('input',(e)=>{const h=location.hash.slice(1); const f=e.target.dataset;
  if('in' in f){const p=ALL[h.slice(2)]; if(p) selOf(p)[f.in]=e.target.value.replace(/[^\d.,]/g,'');}
- if('own' in f){S.own=e.target.value.slice(0,80); save(); const b=document.getElementById('bub'); if(b) b.textContent=msg(); const s=document.getElementById('send'); if(s) s.href=wa(msg());}});
+ if('ro' in f){const p=ALL[h.slice(2)]; if(p) selOf(p).ro=e.target.value.slice(0,60);}});
 // при открытии карточки из заявки — подтянуть выбор
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(/^[pl]-/.test(h)){const x=S.cart.find(c=>c.id===h.slice(2)); if(x) S.sel[x.id]={o:{...x.o},a:x.a||'',q:x.q||''};} route();});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(/^[pl]-/.test(h)){const x=S.cart.find(c=>c.id===h.slice(2)); if(x) S.sel[x.id]={o:{...x.o},a:x.a||'',q:x.q||'',r:x.r==null?-1:x.r,ro:x.ro||''};} route();});
 route();
 }
 </script></body></html>
