@@ -65,8 +65,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .lamp{position:absolute;top:0;width:22%;height:6px;border-radius:0 0 4px 4px;background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}
 .lamp:after{content:'';position:absolute;left:-30%;right:-30%;top:6px;height:150px;background:linear-gradient(rgba(255,255,255,.2),transparent);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);pointer-events:none}
 .hero .htop{margin-top:10px}
-.anim .lamp{animation:lon .5s steps(1,end) both}.anim .lamp:after{animation:bon .7s ease-out both;animation-delay:inherit}
-@keyframes lon{0%{background:rgba(255,255,255,.25);box-shadow:none}30%{background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}45%{background:rgba(255,255,255,.35);box-shadow:none}100%{background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.55)}}
+.anim .lamp{animation:lon .6s linear both}.anim .lamp:after{animation:bon .7s ease-out both;animation-delay:inherit}
+@keyframes lon{0%{opacity:.25}25%{opacity:1}40%{opacity:.3}55%{opacity:1}100%{opacity:1}}
 @keyframes bon{from{opacity:0}to{opacity:1}}
 .say{position:relative;min-height:48px}.say .tx i{font-style:normal}
 .dts{display:none}.anim .dts{display:flex;gap:5px;position:absolute;left:14px;top:19px;animation:hide 0s 1.7s forwards}
